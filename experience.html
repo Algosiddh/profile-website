@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Experience & Education — Siddh's journey through B.Tech CSE, hackathons, and open-source contributions.">
+    <title>Experience | Siddh Kheradia</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .timeline {
+            max-width: 750px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 24px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--neon-cyan), var(--neon-purple), var(--neon-pink), transparent);
+            border-radius: 1px;
+        }
+
+        .timeline-item {
+            padding-left: 64px;
+            margin-bottom: 48px;
+            position: relative;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 13px;
+            top: 6px;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--bg-deep);
+            border: 3px solid var(--neon-cyan);
+            box-shadow: 0 0 16px var(--neon-cyan-dim);
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+        }
+
+        .timeline-card {
+            padding: 28px 32px;
+        }
+
+        .timeline-date {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            color: var(--neon-cyan);
+            margin-bottom: 8px;
+            font-weight: 500;
+            display: inline-block;
+            padding: 2px 12px;
+            background: var(--neon-cyan-dim);
+            border-radius: 999px;
+        }
+
+        .timeline-card h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .timeline-card h4 {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--neon-purple);
+            margin-bottom: 12px;
+        }
+
+        .timeline-card p {
+            color: var(--text-secondary);
+            font-size: 0.88rem;
+            line-height: 1.7;
+        }
+
+        .timeline-card .highlights {
+            margin-top: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        /* Resume Download */
+        .resume-section {
+            text-align: center;
+            padding: 60px 40px 100px;
+        }
+
+        .resume-card {
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 40px;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(0,229,255,0.06), rgba(168,85,247,0.06));
+        }
+
+        .resume-card h3 {
+            font-size: 1.4rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .resume-card p {
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+            font-size: 0.92rem;
+        }
+
+        /* Achievements grid */
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .achievement-card {
+            padding: 28px;
+            display: flex;
+            gap: 16px;
+            align-items: start;
+        }
+
+        .achievement-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            flex-shrink: 0;
+            background: var(--neon-cyan-dim);
+            border: 1px solid rgba(0,229,255,0.2);
+        }
+
+        .achievement-info h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .achievement-info p {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .timeline::before { left: 16px; }
+            .timeline-item { padding-left: 48px; }
+            .timeline-dot { left: 5px; }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="bg-canvas"></canvas>
+    <div class="content-wrapper">
+        <nav class="navbar"><a href="index.html" class="navbar-brand">sid<span>.dev</span></a><button class="nav-toggle" id="nav-toggle">☰</button><ul class="nav-links" id="nav-links"><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="skills.html">Skills</a></li><li><a href="projects.html">Projects</a></li><li><a href="experience.html" class="active">Experience</a></li><li><a href="services.html">Services</a></li><li><a href="booking.html">Book</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="agent.html">Agent</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
+
+        <div class="page-hero">
+            <div>
+                <p class="section-label" style="animation:fadeInDown .6s ease-out;">Journey</p>
+                <h1 style="animation:fadeInUp .7s ease-out .1s both;">Experience & <span class="gradient-text">Education</span></h1>
+                <p style="animation:fadeInUp .7s ease-out .2s both;">My academic path, professional milestones, and continuous learning journey.</p>
+            </div>
+        </div>
+
+        <!-- Timeline -->
+        <section class="section" style="padding-top:0;">
+            <div class="section-header reveal">
+                <p class="section-label">Timeline</p>
+                <h2 class="section-title">My Path</h2>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot">🎓</div>
+                    <div class="glass-card timeline-card">
+                        <span class="timeline-date">2022 — Present</span>
+                        <h3>B.Tech in Computer Science & Engineering</h3>
+                        <h4>AI/ML Specialization</h4>
+                        <p>Deep-diving into algorithms, data structures, machine learning, and software engineering. Active competitive programmer on Codeforces and LeetCode. Building a strong foundation in theory and practical application.</p>
+                        <div class="highlights">
+                            <span class="skill-tag">Data Structures</span>
+                            <span class="skill-tag">Algorithms</span>
+                            <span class="skill-tag">Machine Learning</span>
+                            <span class="skill-tag">Database Systems</span>
+                            <span class="skill-tag">Operating Systems</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot">🏆</div>
+                    <div class="glass-card timeline-card">
+                        <span class="timeline-date">2025</span>
+                        <h3>Hackathon Winner — AI/ML Track</h3>
+                        <h4>National Level Competition</h4>
+                        <p>Built an intelligent document summarization tool using transformer models. Won first place in the AI/ML track among 50+ participating teams. Delivered a working prototype in under 24 hours.</p>
+                        <div class="highlights">
+                            <span class="skill-tag">Transformers</span>
+                            <span class="skill-tag">NLP</span>
+                            <span class="skill-tag">FastAPI</span>
+                            <span class="skill-tag">Team Lead</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot">💻</div>
+                    <div class="glass-card timeline-card">
+                        <span class="timeline-date">2024 — Present</span>
+                        <h3>Open-Source Contributor</h3>
+                        <h4>Various ML & CP Repositories</h4>
+                        <p>Contributing to open-source ML libraries and competitive programming repositories. Focused on documentation improvements, bug fixes, and feature implementations. Mentoring junior contributors through PRs.</p>
+                        <div class="highlights">
+                            <span class="skill-tag">GitHub</span>
+                            <span class="skill-tag">Open Source</span>
+                            <span class="skill-tag">Code Review</span>
+                            <span class="skill-tag">Documentation</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot">📚</div>
+                    <div class="glass-card timeline-card">
+                        <span class="timeline-date">2024</span>
+                        <h3>Deep Learning Specialization</h3>
+                        <h4>Coursera / deeplearning.ai</h4>
+                        <p>Completed Andrew Ng's comprehensive deep learning course covering neural networks, CNNs, RNNs, sequence models, and practical ML engineering. Applied learnings to build multiple end-to-end projects.</p>
+                        <div class="highlights">
+                            <span class="skill-tag">Neural Networks</span>
+                            <span class="skill-tag">CNN</span>
+                            <span class="skill-tag">RNN</span>
+                            <span class="skill-tag">TensorFlow</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot">⚡</div>
+                    <div class="glass-card timeline-card">
+                        <span class="timeline-date">2023</span>
+                        <h3>Competitive Programming Milestone</h3>
+                        <h4>Codeforces Specialist · 500+ Problems</h4>
+                        <p>Achieved Specialist rating on Codeforces. Solved 500+ problems across platforms including LeetCode, Codeforces, and SPOJ. Focused on graph theory, dynamic programming, and number theory.</p>
+                        <div class="highlights">
+                            <span class="skill-tag">Codeforces</span>
+                            <span class="skill-tag">LeetCode</span>
+                            <span class="skill-tag">Graph Theory</span>
+                            <span class="skill-tag">DP</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot">🌱</div>
+                    <div class="glass-card timeline-card">
+                        <span class="timeline-date">2022</span>
+                        <h3>Started Coding Journey</h3>
+                        <h4>First Line of Code</h4>
+                        <p>Began my programming journey with C++ and Python. Discovered the joy of problem-solving and algorithmic thinking. Built my first web project and realized the power of bringing ideas to life through code.</p>
+                        <div class="highlights">
+                            <span class="skill-tag">C++</span>
+                            <span class="skill-tag">Python</span>
+                            <span class="skill-tag">HTML/CSS</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Achievements -->
+        <section class="section" style="padding-top:0;">
+            <div class="section-header reveal">
+                <p class="section-label">Milestones</p>
+                <h2 class="section-title">Key Achievements</h2>
+            </div>
+            <div class="achievements-grid reveal">
+                <div class="glass-card achievement-card">
+                    <div class="achievement-icon">🥇</div>
+                    <div class="achievement-info">
+                        <h4>1st Place — AI Hackathon</h4>
+                        <p>Won first place among 50+ teams with an AI document summarizer.</p>
+                    </div>
+                </div>
+                <div class="glass-card achievement-card">
+                    <div class="achievement-icon">⭐</div>
+                    <div class="achievement-info">
+                        <h4>Codeforces Specialist</h4>
+                        <p>Achieved 1400+ rating on Codeforces competitive programming platform.</p>
+                    </div>
+                </div>
+                <div class="glass-card achievement-card">
+                    <div class="achievement-icon">🔥</div>
+                    <div class="achievement-info">
+                        <h4>500+ Problems Solved</h4>
+                        <p>Solved 500+ algorithmic problems across Codeforces, LeetCode, and SPOJ.</p>
+                    </div>
+                </div>
+                <div class="glass-card achievement-card">
+                    <div class="achievement-icon">🌐</div>
+                    <div class="achievement-info">
+                        <h4>Open Source Contributor</h4>
+                        <p>Active contributor to ML libraries with multiple merged pull requests.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resume Download -->
+        <div class="resume-section reveal">
+            <div class="glass-card resume-card">
+                <h3>📄 Download Resume</h3>
+                <p>Get a comprehensive overview of my skills, experience, and achievements in PDF format.</p>
+                <a href="#" class="btn btn-primary" id="download-resume">Download CV →</a>
+            </div>
+        </div>
+
+        <footer class="footer"><div class="footer-links"><a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a><a href="booking.html">Book</a><a href="pricing.html">Pricing</a><a href="contact.html">Contact</a></div><p>Designed & Built by <span>Siddh Kheradia</span> · © 2026</p></footer>
+    </div>
+    <a href="agent.html" class="floating-agent-btn" title="Chat with AI Agent"><span class="pulse-ring"></span>🤖</a>
+
+    <script>
+    (function(){const c=document.getElementById('bg-canvas'),r=new THREE.WebGLRenderer({canvas:c,antialias:true}),s=new THREE.Scene(),cam=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,.1,200);r.setSize(innerWidth,innerHeight);r.setPixelRatio(Math.min(devicePixelRatio,2));r.setClearColor(0x050510);s.fog=new THREE.FogExp2(0x050510,.03);cam.position.set(0,0,28);s.add(new THREE.AmbientLight(0x111133,.5));const l1=new THREE.PointLight(0x00e5ff,1.2,70);l1.position.set(8,10,12);s.add(l1);s.add(new THREE.PointLight(0xa855f7,1,70).position.set(-10,-6,8)||s.children[s.children.length-1]);const fs=[],rr=(a,b)=>Math.random()*(b-a)+a;function af(m){m.userData.fp={os:rr(.1,.5),ax:rr(.3,2),ay:rr(.3,1.8),az:rr(.1,.8),rx:rr(.002,.012),ry:rr(.002,.012),rz:rr(.001,.008),po:rr(0,6.28)};m.userData.bp=m.position.clone();fs.push(m);s.add(m);}const mts=[new THREE.MeshPhysicalMaterial({color:0x00e5ff,metalness:.1,roughness:.05,transmission:.85,thickness:1.5,transparent:true,opacity:.5}),new THREE.MeshStandardMaterial({color:0xa855f7,wireframe:true,emissive:0xa855f7,emissiveIntensity:.15,transparent:true,opacity:.45})];for(let i=0;i<10;i++){const g=new THREE.IcosahedronGeometry(rr(.5,1.2),0);const m=new THREE.Mesh(g,mts[Math.floor(Math.random()*2)]);m.position.set(rr(-20,20),rr(-20,20),rr(-12,8));const sc=rr(.5,1.2);m.scale.set(sc,sc,sc);af(m);}const pc=300,po=new Float32Array(pc*3),co=new Float32Array(pc*3);for(let i=0;i<pc;i++){po[i*3]=rr(-35,35);po[i*3+1]=rr(-35,35);po[i*3+2]=rr(-25,12);const c=Math.random()>.5?new THREE.Color(0x00e5ff):new THREE.Color(0xa855f7);co[i*3]=c.r;co[i*3+1]=c.g;co[i*3+2]=c.b;}const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(po,3));pg.setAttribute('color',new THREE.BufferAttribute(co,3));const pf=new THREE.Points(pg,new THREE.PointsMaterial({size:.07,vertexColors:true,transparent:true,opacity:.5,sizeAttenuation:true}));s.add(pf);const ms={x:0,y:0,tx:0,ty:0};document.addEventListener('mousemove',e=>{ms.tx=(e.clientX/innerWidth-.5)*2;ms.ty=(e.clientY/innerHeight-.5)*2;});const ck=new THREE.Clock();function an(){requestAnimationFrame(an);const t=ck.getElapsedTime();ms.x+=(ms.tx-ms.x)*.04;ms.y+=(ms.ty-ms.y)*.04;cam.position.x=ms.x*3;cam.position.y=-ms.y*2;cam.lookAt(0,0,0);for(const o of fs){const p=o.userData.fp,b=o.userData.bp,e=t*p.os+p.po;o.position.x=b.x+Math.sin(e)*p.ax;o.position.y=b.y+Math.cos(e*.7+1.3)*p.ay;o.position.z=b.z+Math.sin(e*.5+2.7)*p.az;o.rotation.x+=p.rx;o.rotation.y+=p.ry;o.rotation.z+=p.rz;}pf.rotation.y=t*.012;l1.position.x=Math.sin(t*.3)*12;r.render(s,cam);}an();window.addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();r.setSize(innerWidth,innerHeight);});})();
+    document.getElementById('nav-toggle').addEventListener('click',()=>document.getElementById('nav-links').classList.toggle('open'));
+    const ro=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible')}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
+    </script>
+</body>
+</html>

@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Siddh Kheradia — B.Tech CSE student specializing in AI/ML, optimization, and full-stack development. Explore my interactive 3D portfolio.">
+    <title>Siddh Kheradia | Home</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* ===== HOME-SPECIFIC STYLES ===== */
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 120px 40px 80px;
+        }
+
+        .hero-inner {
+            max-width: 860px;
+            text-align: center;
+        }
+
+        .hero-title {
+            font-size: clamp(2.8rem, 6vw, 5.2rem);
+            font-weight: 900;
+            line-height: 1.08;
+            letter-spacing: -2px;
+            margin-bottom: 24px;
+            animation: fadeInUp 0.8s ease-out 0.15s both;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 40px;
+            font-weight: 400;
+            line-height: 1.7;
+            animation: fadeInUp 0.8s ease-out 0.3s both;
+        }
+
+        .hero-cta-group {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease-out 0.45s both;
+        }
+
+        .hero-badge-wrap {
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        /* Stats Counter */
+        .stats-section {
+            padding: 0 40px 80px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* Featured Services */
+        .services-preview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+        }
+
+        .service-preview-card {
+            padding: 32px;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .service-preview-card .service-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin: 0 auto 20px;
+        }
+
+        .service-icon.cyan-bg {
+            background: var(--neon-cyan-dim);
+            border: 1px solid rgba(0, 229, 255, 0.2);
+        }
+
+        .service-icon.purple-bg {
+            background: var(--neon-purple-dim);
+            border: 1px solid rgba(168, 85, 247, 0.2);
+        }
+
+        .service-icon.pink-bg {
+            background: var(--neon-pink-dim);
+            border: 1px solid rgba(236, 72, 153, 0.2);
+        }
+
+        .service-icon.green-bg {
+            background: rgba(16, 185, 129, 0.15);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        .service-preview-card h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: -0.3px;
+        }
+
+        .service-preview-card p {
+            color: var(--text-secondary);
+            font-size: 0.88rem;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        .service-preview-card .learn-more {
+            color: var(--neon-cyan);
+            font-size: 0.84rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            transition: gap 0.3s;
+        }
+
+        .service-preview-card:hover .learn-more {
+            gap: 8px;
+        }
+
+        /* CTA Banner */
+        .cta-banner {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 40px 100px;
+        }
+
+        .cta-banner-inner {
+            padding: 48px;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(0, 229, 255, 0.08), rgba(168, 85, 247, 0.08));
+            border: 1px solid rgba(0, 229, 255, 0.12);
+        }
+
+        .cta-banner-inner h2 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+        }
+
+        .cta-banner-inner p {
+            color: var(--text-secondary);
+            margin-bottom: 28px;
+            font-size: 1rem;
+        }
+
+        .cta-banner-inner .btn-group {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 768px) {
+            .hero-section { padding: 100px 20px 60px; }
+            .stats-section, .cta-banner { padding-left: 20px; padding-right: 20px; }
+            .hero-cta-group { flex-direction: column; align-items: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="bg-canvas"></canvas>
+
+    <div class="content-wrapper">
+
+        <!-- Navigation -->
+        <nav class="navbar" id="navbar">
+            <a href="index.html" class="navbar-brand">sid<span>.dev</span></a>
+            <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">☰</button>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="skills.html">Skills</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="experience.html">Experience</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="booking.html">Book</a></li>
+                <li><a href="pricing.html">Pricing</a></li>
+                <li><a href="agent.html">Agent</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+
+        <!-- Hero -->
+        <section class="hero-section" id="hero">
+            <div class="hero-inner">
+                <div class="hero-badge-wrap">
+                    <div class="badge">
+                        <span class="dot"></span>
+                        Open to Opportunities
+                    </div>
+                </div>
+                <h1 class="hero-title">
+                    Hi, I'm <span class="gradient-text">Siddh</span>
+                </h1>
+                <p class="hero-subtitle">
+                    B.Tech CSE student passionate about AI/ML, algorithmic optimization, and building elegant software. I turn complex problems into efficient, beautiful solutions.
+                </p>
+                <div class="hero-cta-group">
+                    <a href="projects.html" class="btn btn-primary" id="cta-projects">View My Work →</a>
+                    <a href="booking.html" class="btn btn-secondary" id="cta-book">Book a Meeting</a>
+                    <a href="https://github.com/Algosiddh" target="_blank" class="btn btn-ghost" id="cta-github">💻 GitHub</a>
+                    <a href="contact.html" class="btn btn-ghost" id="cta-contact">Get In Touch</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats -->
+        <section class="stats-section reveal">
+            <div class="stats-grid">
+                <div class="glass-card stat-card">
+                    <div class="stat-number gradient-text" data-target="15">0</div>
+                    <div class="stat-label">Projects Built</div>
+                </div>
+                <div class="glass-card stat-card">
+                    <div class="stat-number gradient-text" data-target="50000">0</div>
+                    <div class="stat-label">Lines of Code</div>
+                </div>
+                <div class="glass-card stat-card">
+                    <div class="stat-number gradient-text" data-target="500">0</div>
+                    <div class="stat-label">Problems Solved</div>
+                </div>
+                <div class="glass-card stat-card">
+                    <div class="stat-number gradient-text" data-target="12">0</div>
+                    <div class="stat-label">Technologies</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Services -->
+        <section class="section" id="services-preview">
+            <div class="section-header reveal">
+                <p class="section-label">What I Offer</p>
+                <h2 class="section-title">Featured Services</h2>
+                <p class="section-subtitle">From AI consulting to algorithm design — I bring precision and creativity to every engagement.</p>
+            </div>
+            <div class="services-preview">
+                <a href="services.html" class="glass-card service-preview-card reveal">
+                    <div class="service-icon cyan-bg">🧠</div>
+                    <h3>AI/ML Consulting</h3>
+                    <p>Custom ML models, data pipelines, and intelligent automation tailored to your needs.</p>
+                    <span class="learn-more">Learn More →</span>
+                </a>
+                <a href="services.html" class="glass-card service-preview-card reveal reveal-delay-1">
+                    <div class="service-icon purple-bg">🌐</div>
+                    <h3>Web Development</h3>
+                    <p>Full-stack web applications with modern frameworks, clean architecture, and stunning UI.</p>
+                    <span class="learn-more">Learn More →</span>
+                </a>
+                <a href="services.html" class="glass-card service-preview-card reveal reveal-delay-2">
+                    <div class="service-icon pink-bg">⚡</div>
+                    <h3>Algorithm Design</h3>
+                    <p>Optimized solutions for complex computational problems. DSA mentoring and code review.</p>
+                    <span class="learn-more">Learn More →</span>
+                </a>
+                <a href="services.html" class="glass-card service-preview-card reveal reveal-delay-3">
+                    <div class="service-icon green-bg">🎯</div>
+                    <h3>Code Mentoring</h3>
+                    <p>1-on-1 competitive programming coaching and career guidance for aspiring developers.</p>
+                    <span class="learn-more">Learn More →</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- CTA Banner -->
+        <div class="cta-banner reveal">
+            <div class="glass-card cta-banner-inner">
+                <h2>Ready to work together?</h2>
+                <p>Book a consultation or explore pricing plans to get started.</p>
+                <div class="btn-group">
+                    <a href="booking.html" class="btn btn-primary">Book a Meeting →</a>
+                    <a href="pricing.html" class="btn btn-ghost">View Pricing</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-links">
+                <a href="about.html">About</a>
+                <a href="projects.html">Projects</a>
+                <a href="services.html">Services</a>
+                <a href="booking.html">Book</a>
+                <a href="pricing.html">Pricing</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <p>Designed & Built by <span>Siddh Kheradia</span> · © 2026</p>
+        </footer>
+
+    </div>
+
+    <!-- Floating Agent Button -->
+    <a href="agent.html" class="floating-agent-btn" id="agent-btn" title="Chat with AI Agent">
+        <span class="pulse-ring"></span>
+        🤖
+    </a>
+
+    <!-- ===== THREE.JS BACKGROUND ===== -->
+    <script>
+    (function(){
+        'use strict';
+        const canvas=document.getElementById('bg-canvas');
+        const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});
+        renderer.setSize(window.innerWidth,window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+        renderer.setClearColor(0x050510,1);
+        const scene=new THREE.Scene();
+        scene.fog=new THREE.FogExp2(0x050510,0.025);
+        const camera=new THREE.PerspectiveCamera(60,window.innerWidth/window.innerHeight,0.1,200);
+        camera.position.set(0,0,30);
+        scene.add(new THREE.AmbientLight(0x111133,0.6));
+        const cl=new THREE.PointLight(0x00e5ff,1.5,80);cl.position.set(10,12,15);scene.add(cl);
+        const pl=new THREE.PointLight(0xa855f7,1.2,80);pl.position.set(-12,-8,10);scene.add(pl);
+        const pk=new THREE.PointLight(0xec4899,0.6,60);pk.position.set(5,-15,5);scene.add(pk);
+        const glassMat=new THREE.MeshPhysicalMaterial({color:0x00e5ff,metalness:0.1,roughness:0.05,transmission:0.85,thickness:1.5,transparent:true,opacity:0.55});
+        const wireCyan=new THREE.MeshStandardMaterial({color:0x00e5ff,wireframe:true,emissive:0x00e5ff,emissiveIntensity:0.15,transparent:true,opacity:0.5});
+        const wirePurple=new THREE.MeshStandardMaterial({color:0xa855f7,wireframe:true,emissive:0xa855f7,emissiveIntensity:0.15,transparent:true,opacity:0.5});
+        const solidCyan=new THREE.MeshStandardMaterial({color:0x00e5ff,emissive:0x00e5ff,emissiveIntensity:0.3,metalness:0.6,roughness:0.3});
+        const solidPurple=new THREE.MeshStandardMaterial({color:0xa855f7,emissive:0xa855f7,emissiveIntensity:0.3,metalness:0.6,roughness:0.3});
+        const floats=[];
+        function rr(a,b){return Math.random()*(b-a)+a;}
+        function rp(s){return new THREE.Vector3(rr(-s,s),rr(-s,s),rr(-s*0.6,s*0.4));}
+        function fp(){return{os:rr(0.1,0.6),ax:rr(0.3,2.5),ay:rr(0.3,2),az:rr(0.1,1),rx:rr(0.002,0.015),ry:rr(0.002,0.015),rz:rr(0.001,0.01),po:rr(0,Math.PI*2)};}
+        function addF(m,p){m.userData.fp=p||fp();m.userData.bp=m.position.clone();floats.push(m);scene.add(m);}
+        const geos=[()=>new THREE.IcosahedronGeometry(rr(0.6,1.4),0),()=>new THREE.OctahedronGeometry(rr(0.6,1.3),0),()=>new THREE.TetrahedronGeometry(rr(0.5,1.1),0),()=>new THREE.DodecahedronGeometry(rr(0.5,1),0)];
+        const mats=[glassMat,wireCyan,wirePurple,solidCyan,solidPurple];
+        for(let i=0;i<18;i++){const m=new THREE.Mesh(geos[Math.floor(Math.random()*4)](),mats[Math.floor(Math.random()*5)]);m.position.copy(rp(22));m.rotation.set(rr(0,6.28),rr(0,6.28),rr(0,6.28));const s=rr(0.5,1.4);m.scale.set(s,s,s);addF(m);}
+        function mkBracket(t,mat){const s=new THREE.Shape();if(t==='{'){s.moveTo(.4,1);s.quadraticCurveTo(.1,.8,.1,.6);s.lineTo(.1,.2);s.quadraticCurveTo(.1,0,-.1,-.1);s.quadraticCurveTo(.1,-.2,.1,-.4);s.lineTo(.1,-.8);s.quadraticCurveTo(.1,-1,.4,-1.2);s.lineTo(.5,-1.15);s.quadraticCurveTo(.25,-.95,.25,-.75);s.lineTo(.25,-.35);s.quadraticCurveTo(.25,-.1,.05,0);s.quadraticCurveTo(.25,.1,.25,.25);s.lineTo(.25,.65);s.quadraticCurveTo(.25,.85,.5,1.05);s.closePath();}else if(t==='}'){s.moveTo(-.4,1);s.quadraticCurveTo(-.1,.8,-.1,.6);s.lineTo(-.1,.2);s.quadraticCurveTo(-.1,0,.1,-.1);s.quadraticCurveTo(-.1,-.2,-.1,-.4);s.lineTo(-.1,-.8);s.quadraticCurveTo(-.1,-1,-.4,-1.2);s.lineTo(-.5,-1.15);s.quadraticCurveTo(-.25,-.95,-.25,-.75);s.lineTo(-.25,-.35);s.quadraticCurveTo(-.25,-.1,-.05,0);s.quadraticCurveTo(-.25,.1,-.25,.25);s.lineTo(-.25,.65);s.quadraticCurveTo(-.25,.85,-.5,1.05);s.closePath();}else if(t==='<'){s.moveTo(.5,.8);s.lineTo(-.3,0);s.lineTo(.5,-.8);s.lineTo(.6,-.7);s.lineTo(-.1,0);s.lineTo(.6,.7);s.closePath();}else if(t==='>'){s.moveTo(-.5,.8);s.lineTo(.3,0);s.lineTo(-.5,-.8);s.lineTo(-.6,-.7);s.lineTo(.1,0);s.lineTo(-.6,.7);s.closePath();}else{s.moveTo(-.15,-.9);s.lineTo(.15,-.9);s.lineTo(.45,.9);s.lineTo(.15,.9);s.closePath();}const g=new THREE.ExtrudeGeometry(s,{depth:.15,bevelEnabled:true,bevelThickness:.04,bevelSize:.03,bevelSegments:2});g.center();return new THREE.Mesh(g,mat);}
+        ['{','}','<','>','/','{','}','<','>'].forEach(b=>{const m=mkBracket(b,mats[Math.floor(Math.random()*5)]);m.position.copy(rp(20));const s=rr(1.2,2.5);m.scale.set(s,s,s);addF(m);});
+        const nps=[];const nsg=new THREE.SphereGeometry(0.2,16,16);
+        for(let i=0;i<14;i++){const p=rp(12);nps.push(p);const mat=new THREE.MeshBasicMaterial({color:i%2===0?0x00e5ff:0xa855f7,transparent:true,opacity:0.9});const sp=new THREE.Mesh(nsg,mat);sp.position.copy(p);const hg=new THREE.SphereGeometry(0.35,12,12);sp.add(new THREE.Mesh(hg,new THREE.MeshBasicMaterial({color:i%2===0?0x00e5ff:0xa855f7,transparent:true,opacity:0.12})));addF(sp);}
+        const lm=new THREE.LineBasicMaterial({color:0x00e5ff,transparent:true,opacity:0.12});
+        for(let i=0;i<nps.length;i++)for(let j=i+1;j<nps.length;j++)if(nps[i].distanceTo(nps[j])<10){scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([nps[i],nps[j]]),lm.clone()));}
+        const pc=600,pos=new Float32Array(pc*3),cols=new Float32Array(pc*3),cc=new THREE.Color(0x00e5ff),cp=new THREE.Color(0xa855f7);
+        for(let i=0;i<pc;i++){pos[i*3]=rr(-40,40);pos[i*3+1]=rr(-40,40);pos[i*3+2]=rr(-30,15);const c=Math.random()>0.5?cc:cp;cols[i*3]=c.r;cols[i*3+1]=c.g;cols[i*3+2]=c.b;}
+        const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pos,3));pg.setAttribute('color',new THREE.BufferAttribute(cols,3));
+        const pf=new THREE.Points(pg,new THREE.PointsMaterial({size:0.08,vertexColors:true,transparent:true,opacity:0.6,sizeAttenuation:true}));scene.add(pf);
+        for(let i=0;i<4;i++){const g=new THREE.TorusGeometry(rr(2,5),rr(0.02,0.06),8,64);const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:i%2===0?0x00e5ff:0xa855f7,emissive:i%2===0?0x00e5ff:0xa855f7,emissiveIntensity:0.2,transparent:true,opacity:0.3,wireframe:Math.random()>0.5}));m.position.copy(rp(16));m.rotation.set(rr(0,3.14),rr(0,3.14),0);addF(m);}
+        const mouse={x:0,y:0,tx:0,ty:0};
+        document.addEventListener('mousemove',e=>{mouse.tx=(e.clientX/window.innerWidth-0.5)*2;mouse.ty=(e.clientY/window.innerHeight-0.5)*2;});
+        const clock=new THREE.Clock();
+        function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime();mouse.x+=(mouse.tx-mouse.x)*0.04;mouse.y+=(mouse.ty-mouse.y)*0.04;camera.position.x=mouse.x*3.5;camera.position.y=-mouse.y*2.5;camera.lookAt(0,0,0);
+        for(let i=0;i<floats.length;i++){const o=floats[i],p=o.userData.fp,b=o.userData.bp,e=t*p.os+p.po;o.position.x=b.x+Math.sin(e)*p.ax;o.position.y=b.y+Math.cos(e*0.7+1.3)*p.ay;o.position.z=b.z+Math.sin(e*0.5+2.7)*p.az;o.rotation.x+=p.rx;o.rotation.y+=p.ry;o.rotation.z+=p.rz;}
+        if(pf){pf.rotation.y=t*0.015;pf.rotation.x=Math.sin(t*0.01)*0.1;}
+        cl.position.x=Math.sin(t*0.3)*15;cl.position.y=Math.cos(t*0.25)*12;pl.position.x=Math.cos(t*0.2)*14;pl.position.z=Math.sin(t*0.15)*10+10;
+        renderer.render(scene,camera);}animate();
+        window.addEventListener('resize',()=>{camera.aspect=window.innerWidth/window.innerHeight;camera.updateProjectionMatrix();renderer.setSize(window.innerWidth,window.innerHeight);});
+    })();
+    </script>
+
+    <!-- ===== PAGE SCRIPTS ===== -->
+    <script>
+    // Nav toggle
+    document.getElementById('nav-toggle').addEventListener('click', () => {
+        document.getElementById('nav-links').classList.toggle('open');
+    });
+
+    // Scroll reveal
+    const ro = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+
+    // Stats counter
+    function animateCounters() {
+        document.querySelectorAll('.stat-number[data-target]').forEach(el => {
+            const target = parseInt(el.dataset.target);
+            const duration = 2000;
+            const start = performance.now();
+            function update(now) {
+                const progress = Math.min((now - start) / duration, 1);
+                const eased = 1 - Math.pow(1 - progress, 3);
+                el.textContent = Math.floor(target * eased).toLocaleString() + (target >= 1000 ? '+' : '+');
+                if (progress < 1) requestAnimationFrame(update);
+            }
+            requestAnimationFrame(update);
+        });
+    }
+    const statsObs = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if (e.isIntersecting) { animateCounters(); statsObs.disconnect(); } });
+    }, { threshold: 0.3 });
+    document.querySelectorAll('.stats-grid').forEach(el => statsObs.observe(el));
+    </script>
+
+</body>
+</html>

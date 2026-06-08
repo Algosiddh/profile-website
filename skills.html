@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Skills & Technologies — Siddh's expertise in AI/ML, C++, Python, Web Development, and more.">
+    <title>Skills | Siddh Kheradia</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .skills-category {
+            margin-bottom: 64px;
+        }
+
+        .skills-category h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-detail-card {
+            padding: 28px;
+        }
+
+        .skill-detail-card h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .skill-detail-card p {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        /* Progress Bar */
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 3px;
+            overflow: hidden;
+            margin-top: 12px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 3px;
+            transition: width 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            width: 0;
+        }
+
+        .progress-fill.cyan {
+            background: linear-gradient(90deg, var(--neon-cyan), #00b8d4);
+        }
+
+        .progress-fill.purple {
+            background: linear-gradient(90deg, var(--neon-purple), #7c3aed);
+        }
+
+        .progress-fill.pink {
+            background: linear-gradient(90deg, var(--neon-pink), #db2777);
+        }
+
+        .progress-fill.green {
+            background: linear-gradient(90deg, var(--neon-green), #059669);
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            color: var(--text-tertiary);
+            margin-top: 6px;
+            font-family: var(--font-mono);
+        }
+
+        /* Circular Progress */
+        .circular-skills {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 24px;
+            margin-top: 24px;
+        }
+
+        .circular-skill {
+            text-align: center;
+            padding: 24px 16px;
+        }
+
+        .circle-wrap {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 14px;
+            position: relative;
+        }
+
+        .circle-wrap svg {
+            transform: rotate(-90deg);
+            width: 100px;
+            height: 100px;
+        }
+
+        .circle-bg {
+            fill: none;
+            stroke: rgba(255, 255, 255, 0.06);
+            stroke-width: 6;
+        }
+
+        .circle-progress {
+            fill: none;
+            stroke-width: 6;
+            stroke-linecap: round;
+            stroke-dasharray: 251.2;
+            stroke-dashoffset: 251.2;
+            transition: stroke-dashoffset 2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .circle-progress.cyan {
+            stroke: var(--neon-cyan);
+        }
+
+        .circle-progress.purple {
+            stroke: var(--neon-purple);
+        }
+
+        .circle-progress.pink {
+            stroke: var(--neon-pink);
+        }
+
+        .circle-progress.green {
+            stroke: var(--neon-green);
+        }
+
+        .circle-percent {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: 800;
+            font-family: var(--font-mono);
+        }
+
+        .circular-skill .skill-name {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        /* Certifications */
+        .certs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .cert-card {
+            padding: 24px;
+            display: flex;
+            gap: 16px;
+            align-items: start;
+        }
+
+        .cert-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: var(--radius-sm);
+            background: var(--neon-cyan-dim);
+            border: 1px solid rgba(0, 229, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .cert-info h4 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .cert-info p {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .cert-info .cert-date {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            color: var(--neon-cyan);
+            margin-top: 6px;
+        }
+
+        @media (max-width: 768px) {
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .circular-skills {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <canvas id="bg-canvas"></canvas>
+
+    <div class="content-wrapper">
+        <nav class="navbar"><a href="index.html" class="navbar-brand">sid<span>.dev</span></a><button class="nav-toggle"
+                id="nav-toggle">☰</button>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="skills.html" class="active">Skills</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="experience.html">Experience</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="booking.html">Book</a></li>
+                <li><a href="pricing.html">Pricing</a></li>
+                <li><a href="agent.html">Agent</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+
+        <div class="page-hero">
+            <div>
+                <p class="section-label" style="animation:fadeInDown .6s ease-out;">Expertise</p>
+                <h1 style="animation:fadeInUp .7s ease-out .1s both;">Skills & <span
+                        class="gradient-text">Technologies</span></h1>
+                <p style="animation:fadeInUp .7s ease-out .2s both;">A comprehensive breakdown of my technical arsenal —
+                    constantly growing and evolving.</p>
+            </div>
+        </div>
+
+        <!-- Circular Proficiency Overview -->
+        <section class="section" style="padding-top:0;">
+            <div class="section-header reveal">
+                <p class="section-label">Proficiency</p>
+                <h2 class="section-title">Core Strengths</h2>
+            </div>
+            <div class="circular-skills reveal">
+                <div class="glass-card circular-skill">
+                    <div class="circle-wrap">
+                        <svg>
+                            <circle class="circle-bg" cx="50" cy="50" r="40" />
+                            <circle class="circle-progress cyan" cx="50" cy="50" r="40" data-percent="92" />
+                        </svg>
+                        <div class="circle-percent gradient-text">92%</div>
+                    </div>
+                    <div class="skill-name">C++ / DSA</div>
+                </div>
+                <div class="glass-card circular-skill">
+                    <div class="circle-wrap">
+                        <svg>
+                            <circle class="circle-bg" cx="50" cy="50" r="40" />
+                            <circle class="circle-progress purple" cx="50" cy="50" r="40" data-percent="88" />
+                        </svg>
+                        <div class="circle-percent gradient-text">88%</div>
+                    </div>
+                    <div class="skill-name">Python / ML</div>
+                </div>
+                <div class="glass-card circular-skill">
+                    <div class="circle-wrap">
+                        <svg>
+                            <circle class="circle-bg" cx="50" cy="50" r="40" />
+                            <circle class="circle-progress pink" cx="50" cy="50" r="40" data-percent="85" />
+                        </svg>
+                        <div class="circle-percent gradient-text">85%</div>
+                    </div>
+                    <div class="skill-name">JavaScript</div>
+                </div>
+                <div class="glass-card circular-skill">
+                    <div class="circle-wrap">
+                        <svg>
+                            <circle class="circle-bg" cx="50" cy="50" r="40" />
+                            <circle class="circle-progress green" cx="50" cy="50" r="40" data-percent="80" />
+                        </svg>
+                        <div class="circle-percent gradient-text">80%</div>
+                    </div>
+                    <div class="skill-name">React / Node</div>
+                </div>
+                <div class="glass-card circular-skill">
+                    <div class="circle-wrap">
+                        <svg>
+                            <circle class="circle-bg" cx="50" cy="50" r="40" />
+                            <circle class="circle-progress cyan" cx="50" cy="50" r="40" data-percent="78" />
+                        </svg>
+                        <div class="circle-percent gradient-text">78%</div>
+                    </div>
+                    <div class="skill-name">Cloud / DevOps</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Detailed Skills -->
+        <section class="section" style="padding-top:0;">
+            <div class="skills-category reveal">
+                <h3>🧠 AI & Machine Learning</h3>
+                <div class="skills-grid">
+                    <div class="glass-card skill-detail-card">
+                        <h4>🔥 PyTorch</h4>
+                        <p>Deep learning research, custom architectures, CNNs, RNNs, Transformers.</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill cyan" data-width="90%"></div>
+                        </div>
+                        <div class="progress-label"><span>Advanced</span><span>90%</span></div>
+                    </div>
+                    <div class="glass-card skill-detail-card">
+                        <h4>📊 TensorFlow / Keras</h4>
+                        <p>Production ML pipelines, model deployment, TFLite for mobile.</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill cyan" data-width="85%"></div>
+                        </div>
+                        <div class="progress-label"><span>Advanced</span><span>85%</span></div>
+                    </div>
+                    <div class="glass-card skill-detail-card">
+                        <h4>🔬 scikit-learn</h4>
+                        <p>Classical ML: KNN, SVM, Random Forest, ensemble methods, preprocessing.</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill purple" data-width="88%"></div>
+                        </div>
+                        <div class="progress-label"><span>Advanced</span><span>88%</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="skills-category reveal">
+                <h3>⚡ Languages & Algorithms</h3>
+                <div class="skills-grid">
+                    <div class="glass-card skill-detail-card">
+                        <h4>💎 C++ (STL)</h4>
+                        <p>Competitive programming, segment trees, graph algorithms, number theory.</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill purple" data-width="92%"></div>
+                        </div>
+                        <div class="progress-label"><span>Expert</span><span>92%</span></div>
+                    </div>
+                    <div class="glass-card skill-detail-card">
+                        <h4>🐍 Python</h4>
+                        <p>Scripting, automation, data analysis, API development, ML workflows.</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill green" data-width="90%"></div>
+                        </div>
+                        <div class="progress-label"><span>Expert</span><span>90%</span></div>
+                    </div>
+                    <div class="glass-card skill-detail-card">
+                        <h4>📐 SQL</h4>
+                        <p>Complex queries, joins, window functions, optimization, PostgreSQL.</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill cyan" data-width="80%"></div>
+                        </div>
+                        <div class="progress-label"><span>Proficient</span><span>80%</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="skills-category reveal">
+                <h3>🌐 Web Development</h3>
+                <div class="skills-grid">
+                    <div class="glass-card skill-detail-card">
+                        <h4>⚛️ React.js</h4>
+                        <p>Component architecture, hooks, state management, Next.js.</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill pink" data-width="82%"></div>
+                        </div>
+                        <div class="progress-label"><span>Proficient</span><span>82%</span></div>
+                    </div>
+                    <div class="glass-card skill-detail-card">
+                        <h4>🟢 Node.js / Express</h4>
+                        <p>REST APIs, middleware, authentication, WebSocket real-time apps.</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill green" data-width="78%"></div>
+                        </div>
+                        <div class="progress-label"><span>Proficient</span><span>78%</span></div>
+                    </div>
+                    <div class="glass-card skill-detail-card">
+                        <h4>🎨 HTML/CSS/JS</h4>
+                        <p>Responsive design, CSS Grid, Flexbox, Three.js, animations.</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill cyan" data-width="88%"></div>
+                        </div>
+                        <div class="progress-label"><span>Advanced</span><span>88%</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="skills-category reveal">
+                <h3>☁️ DevOps & Tools</h3>
+                <div class="skills-grid">
+                    <div class="glass-card skill-detail-card">
+                        <h4>🐳 Docker</h4>
+                        <p>Containerization, multi-stage builds, Docker Compose, CI/CD integration.</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill purple" data-width="75%"></div>
+                        </div>
+                        <div class="progress-label"><span>Intermediate</span><span>75%</span></div>
+                    </div>
+                    <div class="glass-card skill-detail-card">
+                        <h4>🐙 Git / GitHub</h4>
+                        <p>Version control, branching strategies, PRs, Actions, collaboration.</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill cyan" data-width="90%"></div>
+                        </div>
+                        <div class="progress-label"><span>Advanced</span><span>90%</span></div>
+                    </div>
+                    <div class="glass-card skill-detail-card">
+                        <h4>☁️ AWS / GCP</h4>
+                        <p>EC2, S3, Lambda, Cloud Functions, deployment, serverless architecture.</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill green" data-width="72%"></div>
+                        </div>
+                        <div class="progress-label"><span>Intermediate</span><span>72%</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Certifications -->
+        <section class="section" style="padding-top:0;">
+            <div class="section-header reveal">
+                <p class="section-label">Credentials</p>
+                <h2 class="section-title">Certifications & Badges</h2>
+            </div>
+            <div class="certs-grid reveal">
+                <div class="glass-card cert-card">
+                    <div class="cert-icon">🏅</div>
+                    <div class="cert-info">
+                        <h4>Deep Learning Specialization</h4>
+                        <p>Coursera / deeplearning.ai — Andrew Ng</p>
+                        <div class="cert-date">2024</div>
+                    </div>
+                </div>
+                <div class="glass-card cert-card">
+                    <div class="cert-icon">🏅</div>
+                    <div class="cert-info">
+                        <h4>Machine Learning with Python</h4>
+                        <p>IBM — Cognitive Class</p>
+                        <div class="cert-date">2024</div>
+                    </div>
+                </div>
+                <div class="glass-card cert-card">
+                    <div class="cert-icon">🏅</div>
+                    <div class="cert-info">
+                        <h4>Competitive Programming</h4>
+                        <p>Codeforces Specialist Rating</p>
+                        <div class="cert-date">2025</div>
+                    </div>
+                </div>
+                <div class="glass-card cert-card">
+                    <div class="cert-icon">🏅</div>
+                    <div class="cert-info">
+                        <h4>Full-Stack Web Development</h4>
+                        <p>Meta / Coursera</p>
+                        <div class="cert-date">2025</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <div class="footer-links"><a href="index.html">Home</a><a href="projects.html">Projects</a><a
+                    href="services.html">Services</a><a href="booking.html">Book</a><a href="pricing.html">Pricing</a><a
+                    href="contact.html">Contact</a></div>
+            <p>Designed & Built by <span>Siddh Kheradia</span> · © 2026</p>
+        </footer>
+    </div>
+
+    <a href="agent.html" class="floating-agent-btn" title="Chat with AI Agent"><span class="pulse-ring"></span>🤖</a>
+
+    <script>
+        (function () { const c = document.getElementById('bg-canvas'), r = new THREE.WebGLRenderer({ canvas: c, antialias: true }), s = new THREE.Scene(), cam = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, .1, 200); r.setSize(innerWidth, innerHeight); r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.setClearColor(0x050510); s.fog = new THREE.FogExp2(0x050510, .03); cam.position.set(0, 0, 28); s.add(new THREE.AmbientLight(0x111133, .5)); const l1 = new THREE.PointLight(0x00e5ff, 1.2, 70); l1.position.set(8, 10, 12); s.add(l1); const l2 = new THREE.PointLight(0xa855f7, 1, 70); l2.position.set(-10, -6, 8); s.add(l2); const fs = [], rr = (a, b) => Math.random() * (b - a) + a; function af(m) { m.userData.fp = { os: rr(.1, .5), ax: rr(.3, 2), ay: rr(.3, 1.8), az: rr(.1, .8), rx: rr(.002, .012), ry: rr(.002, .012), rz: rr(.001, .008), po: rr(0, 6.28) }; m.userData.bp = m.position.clone(); fs.push(m); s.add(m); } const mts = [new THREE.MeshPhysicalMaterial({ color: 0x00e5ff, metalness: .1, roughness: .05, transmission: .85, thickness: 1.5, transparent: true, opacity: .5 }), new THREE.MeshStandardMaterial({ color: 0x00e5ff, wireframe: true, emissive: 0x00e5ff, emissiveIntensity: .15, transparent: true, opacity: .45 }), new THREE.MeshStandardMaterial({ color: 0xa855f7, wireframe: true, emissive: 0xa855f7, emissiveIntensity: .15, transparent: true, opacity: .45 })]; for (let i = 0; i < 12; i++) { const g = [new THREE.IcosahedronGeometry(rr(.5, 1.2), 0), new THREE.OctahedronGeometry(rr(.5, 1.1), 0)][Math.floor(Math.random() * 2)]; const m = new THREE.Mesh(g, mts[Math.floor(Math.random() * 3)]); m.position.set(rr(-20, 20), rr(-20, 20), rr(-12, 8)); const sc = rr(.5, 1.3); m.scale.set(sc, sc, sc); af(m); } const pc = 350, po = new Float32Array(pc * 3), co = new Float32Array(pc * 3); for (let i = 0; i < pc; i++) { po[i * 3] = rr(-35, 35); po[i * 3 + 1] = rr(-35, 35); po[i * 3 + 2] = rr(-25, 12); const c = Math.random() > .5 ? new THREE.Color(0x00e5ff) : new THREE.Color(0xa855f7); co[i * 3] = c.r; co[i * 3 + 1] = c.g; co[i * 3 + 2] = c.b; } const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.BufferAttribute(po, 3)); pg.setAttribute('color', new THREE.BufferAttribute(co, 3)); const pf = new THREE.Points(pg, new THREE.PointsMaterial({ size: .07, vertexColors: true, transparent: true, opacity: .5, sizeAttenuation: true })); s.add(pf); const ms = { x: 0, y: 0, tx: 0, ty: 0 }; document.addEventListener('mousemove', e => { ms.tx = (e.clientX / innerWidth - .5) * 2; ms.ty = (e.clientY / innerHeight - .5) * 2; }); const ck = new THREE.Clock(); function an() { requestAnimationFrame(an); const t = ck.getElapsedTime(); ms.x += (ms.tx - ms.x) * .04; ms.y += (ms.ty - ms.y) * .04; cam.position.x = ms.x * 3; cam.position.y = -ms.y * 2; cam.lookAt(0, 0, 0); for (const o of fs) { const p = o.userData.fp, b = o.userData.bp, e = t * p.os + p.po; o.position.x = b.x + Math.sin(e) * p.ax; o.position.y = b.y + Math.cos(e * .7 + 1.3) * p.ay; o.position.z = b.z + Math.sin(e * .5 + 2.7) * p.az; o.rotation.x += p.rx; o.rotation.y += p.ry; o.rotation.z += p.rz; } pf.rotation.y = t * .012; l1.position.x = Math.sin(t * .3) * 12; r.render(s, cam); } an(); window.addEventListener('resize', () => { cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); r.setSize(innerWidth, innerHeight); }); })();
+        document.getElementById('nav-toggle').addEventListener('click', () => document.getElementById('nav-links').classList.toggle('open'));
+        // Scroll reveal + animate progress bars and circles
+        const ro = new IntersectionObserver(e => e.forEach(x => { if (x.isIntersecting) { x.target.classList.add('visible'); x.target.querySelectorAll('.progress-fill[data-width]').forEach(b => b.style.width = b.dataset.width); x.target.querySelectorAll('.circle-progress[data-percent]').forEach(c => { const pct = parseInt(c.dataset.percent); c.style.strokeDashoffset = 251.2 - (251.2 * pct / 100); }); } }), { threshold: .12 }); document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+    </script>
+</body>
+
+</html>

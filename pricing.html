@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Pricing Plans — Choose from 4 tiers to get Siddh's professional services: ₹2,500 to ₹10,000.">
+    <title>Pricing | Siddh Kheradia</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .pricing-card {
+            padding: 0;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .pricing-card.popular {
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 40px var(--neon-cyan-dim);
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(90deg, var(--neon-cyan), #00b8d4);
+            color: var(--bg-deep);
+            text-align: center;
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 6px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .pricing-header {
+            padding: 40px 28px 24px;
+            text-align: center;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .pricing-card.popular .pricing-header {
+            padding-top: 52px;
+        }
+
+        .pricing-icon {
+            font-size: 2rem;
+            margin-bottom: 12px;
+        }
+
+        .pricing-name {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .pricing-desc {
+            color: var(--text-tertiary);
+            font-size: 0.82rem;
+            line-height: 1.5;
+            margin-bottom: 16px;
+        }
+
+        .pricing-amount {
+            display: flex;
+            align-items: baseline;
+            justify-content: center;
+            gap: 4px;
+        }
+
+        .pricing-currency {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+        }
+
+        .pricing-value {
+            font-size: 3rem;
+            font-weight: 900;
+            letter-spacing: -2px;
+            line-height: 1;
+        }
+
+        .pricing-card:nth-child(1) .pricing-value { color: var(--text-primary); }
+        .pricing-card:nth-child(2) .pricing-value { color: var(--neon-cyan); }
+        .pricing-card:nth-child(3) .pricing-value { color: var(--neon-purple); }
+        .pricing-card:nth-child(4) .pricing-value { color: var(--neon-pink); }
+
+        .pricing-period {
+            font-size: 0.82rem;
+            color: var(--text-tertiary);
+            margin-left: 4px;
+        }
+
+        /* Features */
+        .pricing-features {
+            padding: 28px;
+            flex: 1;
+        }
+
+        .pricing-features ul {
+            list-style: none;
+        }
+
+        .pricing-features li {
+            padding: 8px 0;
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid rgba(255,255,255,0.03);
+        }
+
+        .pricing-features li:last-child {
+            border-bottom: none;
+        }
+
+        .pricing-features li .check {
+            color: var(--neon-green);
+            font-weight: 700;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .pricing-features li.disabled {
+            color: var(--text-tertiary);
+            opacity: 0.5;
+        }
+
+        .pricing-features li.disabled .check {
+            color: var(--text-tertiary);
+        }
+
+        /* CTA */
+        .pricing-cta {
+            padding: 0 28px 28px;
+        }
+
+        /* Payment Modal */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(5,5,16,0.85);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .modal-content {
+            width: 100%;
+            max-width: 480px;
+            padding: 40px;
+            animation: scaleIn 0.3s ease-out;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 1.3rem;
+            cursor: pointer;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--radius-xs);
+            transition: var(--transition-smooth);
+        }
+
+        .modal-close:hover {
+            background: var(--glass-highlight);
+            color: var(--text-primary);
+        }
+
+        .modal-content h3 {
+            font-size: 1.4rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .modal-plan-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 20px;
+            background: var(--glass-highlight);
+            border-radius: var(--radius-sm);
+            margin-bottom: 24px;
+            border: 1px solid var(--glass-border);
+        }
+
+        .modal-plan-name {
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .modal-plan-price {
+            font-family: var(--font-mono);
+            font-weight: 700;
+            color: var(--neon-cyan);
+            font-size: 1.1rem;
+        }
+
+        /* Payment Method Tabs */
+        .pay-methods {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 24px;
+        }
+
+        .pay-method-btn {
+            flex: 1;
+            padding: 12px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--glass-border);
+            background: var(--glass-highlight);
+            color: var(--text-secondary);
+            font-family: var(--font-body);
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            text-align: center;
+        }
+
+        .pay-method-btn:hover, .pay-method-btn.active {
+            border-color: var(--neon-cyan);
+            background: var(--neon-cyan-dim);
+            color: var(--neon-cyan);
+        }
+
+        /* Payment Success */
+        .payment-success {
+            display: none;
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        .payment-success.show { display: block; }
+        .payment-success .success-icon { font-size: 3rem; margin-bottom: 16px; animation: scaleIn 0.5s ease; }
+
+        /* FAQ */
+        .faq-section { max-width: 800px; margin: 0 auto; }
+
+        .faq-item {
+            margin-bottom: 12px;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+        }
+
+        .faq-question {
+            width: 100%;
+            padding: 20px 24px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition-smooth);
+            border-radius: var(--radius-md);
+        }
+
+        .faq-question:hover {
+            background: rgba(10,10,30,0.6);
+            border-color: var(--glass-border-hover);
+        }
+
+        .faq-question .arrow {
+            transition: transform 0.3s;
+            font-size: 0.8rem;
+        }
+
+        .faq-item.open .faq-question .arrow {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.4s ease;
+            padding: 0 24px;
+            background: var(--glass-bg);
+            border-left: 1px solid var(--glass-border);
+            border-right: 1px solid var(--glass-border);
+            border-bottom: 1px solid var(--glass-border);
+            border-radius: 0 0 var(--radius-md) var(--radius-md);
+        }
+
+        .faq-item.open .faq-answer {
+            max-height: 200px;
+            padding: 0 24px 20px;
+        }
+
+        .faq-answer p {
+            color: var(--text-secondary);
+            font-size: 0.88rem;
+            line-height: 1.7;
+            padding-top: 4px;
+        }
+
+        @media (max-width: 768px) {
+            .pricing-grid { grid-template-columns: 1fr; max-width: 400px; }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="bg-canvas"></canvas>
+    <div class="content-wrapper">
+        <nav class="navbar"><a href="index.html" class="navbar-brand">sid<span>.dev</span></a><button class="nav-toggle" id="nav-toggle">☰</button><ul class="nav-links" id="nav-links"><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="skills.html">Skills</a></li><li><a href="projects.html">Projects</a></li><li><a href="experience.html">Experience</a></li><li><a href="services.html">Services</a></li><li><a href="booking.html">Book</a></li><li><a href="pricing.html" class="active">Pricing</a></li><li><a href="agent.html">Agent</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
+
+        <div class="page-hero">
+            <div>
+                <p class="section-label" style="animation:fadeInDown .6s ease-out;">Plans</p>
+                <h1 style="animation:fadeInUp .7s ease-out .1s both;">Choose Your <span class="gradient-text">Plan</span></h1>
+                <p style="animation:fadeInUp .7s ease-out .2s both;">Flexible pricing for every need. From quick consultations to comprehensive mentorship.</p>
+            </div>
+        </div>
+
+        <!-- Pricing Cards -->
+        <section class="section" style="padding-top:0;">
+            <div class="pricing-grid">
+                <!-- Starter -->
+                <div class="glass-card pricing-card reveal">
+                    <div class="pricing-header">
+                        <div class="pricing-icon">🌱</div>
+                        <div class="pricing-name">Starter</div>
+                        <div class="pricing-desc">Perfect for a quick consultation or profile review</div>
+                        <div class="pricing-amount">
+                            <span class="pricing-currency">₹</span>
+                            <span class="pricing-value">2,500</span>
+                        </div>
+                    </div>
+                    <div class="pricing-features">
+                        <ul>
+                            <li><span class="check">✓</span> 1 Consultation Session (30 min)</li>
+                            <li><span class="check">✓</span> Basic Profile Review</li>
+                            <li><span class="check">✓</span> Career Path Guidance</li>
+                            <li><span class="check">✓</span> Email Follow-up</li>
+                            <li class="disabled"><span class="check">✗</span> Code Review</li>
+                            <li class="disabled"><span class="check">✗</span> Custom Project</li>
+                            <li class="disabled"><span class="check">✗</span> Priority Support</li>
+                        </ul>
+                    </div>
+                    <div class="pricing-cta">
+                        <button class="btn btn-ghost btn-block buy-btn" data-plan="Starter" data-price="2,500">Buy Now →</button>
+                    </div>
+                </div>
+
+                <!-- Pro (Popular) -->
+                <div class="glass-card pricing-card popular reveal reveal-delay-1">
+                    <div class="popular-badge">⭐ Most Popular</div>
+                    <div class="pricing-header">
+                        <div class="pricing-icon">🚀</div>
+                        <div class="pricing-name">Pro</div>
+                        <div class="pricing-desc">Comprehensive audit with hands-on sessions</div>
+                        <div class="pricing-amount">
+                            <span class="pricing-currency">₹</span>
+                            <span class="pricing-value">5,000</span>
+                        </div>
+                    </div>
+                    <div class="pricing-features">
+                        <ul>
+                            <li><span class="check">✓</span> 2 Consultation Sessions (1 hr each)</li>
+                            <li><span class="check">✓</span> Full Profile Audit</li>
+                            <li><span class="check">✓</span> Career Path Guidance</li>
+                            <li><span class="check">✓</span> Code Review (up to 3 files)</li>
+                            <li><span class="check">✓</span> Resume & Portfolio Feedback</li>
+                            <li><span class="check">✓</span> Email + Chat Support (7 days)</li>
+                            <li class="disabled"><span class="check">✗</span> Custom Project</li>
+                        </ul>
+                    </div>
+                    <div class="pricing-cta">
+                        <button class="btn btn-primary btn-block buy-btn" data-plan="Pro" data-price="5,000">Buy Now →</button>
+                    </div>
+                </div>
+
+                <!-- Premium -->
+                <div class="glass-card pricing-card reveal reveal-delay-2">
+                    <div class="pricing-header">
+                        <div class="pricing-icon">💎</div>
+                        <div class="pricing-name">Premium</div>
+                        <div class="pricing-desc">Complete mentorship package for serious growth</div>
+                        <div class="pricing-amount">
+                            <span class="pricing-currency">₹</span>
+                            <span class="pricing-value">8,000</span>
+                        </div>
+                    </div>
+                    <div class="pricing-features">
+                        <ul>
+                            <li><span class="check">✓</span> 5 Mentoring Sessions (1 hr each)</li>
+                            <li><span class="check">✓</span> Full Profile + Code Audit</li>
+                            <li><span class="check">✓</span> Personalized Learning Roadmap</li>
+                            <li><span class="check">✓</span> Code Review (unlimited)</li>
+                            <li><span class="check">✓</span> Mock Interview Prep</li>
+                            <li><span class="check">✓</span> Chat Support (30 days)</li>
+                            <li><span class="check">✓</span> Project Guidance</li>
+                        </ul>
+                    </div>
+                    <div class="pricing-cta">
+                        <button class="btn btn-secondary btn-block buy-btn" data-plan="Premium" data-price="8,000">Buy Now →</button>
+                    </div>
+                </div>
+
+                <!-- Elite -->
+                <div class="glass-card pricing-card reveal reveal-delay-3">
+                    <div class="pricing-header">
+                        <div class="pricing-icon">👑</div>
+                        <div class="pricing-name">Elite</div>
+                        <div class="pricing-desc">Unlimited access with priority support & custom builds</div>
+                        <div class="pricing-amount">
+                            <span class="pricing-currency">₹</span>
+                            <span class="pricing-value">10,000</span>
+                        </div>
+                    </div>
+                    <div class="pricing-features">
+                        <ul>
+                            <li><span class="check">✓</span> Unlimited Sessions (60 days)</li>
+                            <li><span class="check">✓</span> Full Audit + Strategy</li>
+                            <li><span class="check">✓</span> Custom Project Build</li>
+                            <li><span class="check">✓</span> Unlimited Code Reviews</li>
+                            <li><span class="check">✓</span> Priority 24/7 Support</li>
+                            <li><span class="check">✓</span> LinkedIn & GitHub Optimization</li>
+                            <li><span class="check">✓</span> Referral & Network Access</li>
+                        </ul>
+                    </div>
+                    <div class="pricing-cta">
+                        <button class="btn btn-ghost btn-block buy-btn" data-plan="Elite" data-price="10,000">Buy Now →</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section class="section" style="padding-top:0;">
+            <div class="section-header reveal">
+                <p class="section-label">Questions</p>
+                <h2 class="section-title">Frequently Asked</h2>
+            </div>
+            <div class="faq-section reveal">
+                <div class="faq-item">
+                    <button class="faq-question">What payment methods do you accept? <span class="arrow">▼</span></button>
+                    <div class="faq-answer"><p>We accept UPI payments (GPay, PhonePe, Paytm), credit/debit cards (Visa, Mastercard), and direct bank transfers. All payments are processed securely.</p></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">Can I upgrade my plan later? <span class="arrow">▼</span></button>
+                    <div class="faq-answer"><p>Yes! You can upgrade to a higher plan at any time. The price difference will be adjusted, and you'll get immediate access to the additional features.</p></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">What's your refund policy? <span class="arrow">▼</span></button>
+                    <div class="faq-answer"><p>If you're not satisfied after the first session, I offer a full refund — no questions asked. After that, unused sessions can be rescheduled but not refunded.</p></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">How do sessions work? <span class="arrow">▼</span></button>
+                    <div class="faq-answer"><p>Sessions are conducted via Google Meet or Zoom. After booking, you'll receive a calendar invite with the meeting link. Sessions can be rescheduled with 24-hour notice.</p></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">Do plans expire? <span class="arrow">▼</span></button>
+                    <div class="faq-answer"><p>Starter and Pro plans are valid for 30 days. Premium is valid for 60 days. Elite gives you 60 days of unlimited access. Extensions can be arranged on request.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer"><div class="footer-links"><a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a><a href="booking.html">Book</a><a href="contact.html">Contact</a></div><p>Designed & Built by <span>Siddh Kheradia</span> · © 2026</p></footer>
+    </div>
+
+    <!-- Payment Modal -->
+    <div class="modal-overlay" id="payment-modal">
+        <div class="glass-card modal-content" id="modal-inner">
+            <button class="modal-close" id="modal-close">✕</button>
+            
+            <div id="payment-form-view">
+                <h3>Complete Payment</h3>
+                <p style="color:var(--text-secondary);font-size:0.9rem;margin-bottom:24px;">Secure checkout for your selected plan.</p>
+
+                <div class="modal-plan-info">
+                    <span class="modal-plan-name" id="modal-plan-name">Pro</span>
+                    <span class="modal-plan-price" id="modal-plan-price">₹5,000</span>
+                </div>
+
+                <div class="pay-methods">
+                    <button class="pay-method-btn active" data-method="upi">📱 UPI</button>
+                    <button class="pay-method-btn" data-method="card">💳 Card</button>
+                    <button class="pay-method-btn" data-method="bank">🏦 Bank</button>
+                </div>
+
+                <!-- UPI Form -->
+                <div id="upi-form">
+                    <div class="form-group">
+                        <label for="upi-id">UPI ID</label>
+                        <input type="text" id="upi-id" placeholder="yourname@upi">
+                    </div>
+                </div>
+
+                <!-- Card Form -->
+                <div id="card-form" style="display:none;">
+                    <div class="form-group">
+                        <label for="card-number">Card Number</label>
+                        <input type="text" id="card-number" placeholder="1234 5678 9012 3456" maxlength="19">
+                    </div>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                        <div class="form-group">
+                            <label for="card-expiry">Expiry</label>
+                            <input type="text" id="card-expiry" placeholder="MM/YY" maxlength="5">
+                        </div>
+                        <div class="form-group">
+                            <label for="card-cvv">CVV</label>
+                            <input type="text" id="card-cvv" placeholder="123" maxlength="4">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="card-name">Cardholder Name</label>
+                        <input type="text" id="card-name" placeholder="Full name on card">
+                    </div>
+                </div>
+
+                <!-- Bank Form -->
+                <div id="bank-form" style="display:none;">
+                    <div class="form-group">
+                        <label for="bank-name">Bank Name</label>
+                        <select id="bank-name">
+                            <option value="">Select your bank...</option>
+                            <option>State Bank of India</option>
+                            <option>HDFC Bank</option>
+                            <option>ICICI Bank</option>
+                            <option>Axis Bank</option>
+                            <option>Kotak Mahindra Bank</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="pay-email">Email for Receipt</label>
+                    <input type="email" id="pay-email" placeholder="you@example.com">
+                </div>
+
+                <button class="btn btn-primary btn-block btn-lg" id="pay-submit" style="margin-top:8px;">Pay Now →</button>
+
+                <p style="text-align:center;font-size:0.75rem;color:var(--text-tertiary);margin-top:16px;">🔒 Secured with 256-bit encryption. Your data is safe.</p>
+            </div>
+
+            <div class="payment-success" id="payment-success">
+                <div class="success-icon">🎉</div>
+                <h3>Payment Successful!</h3>
+                <p style="color:var(--text-secondary);margin-bottom:8px;">Your <strong id="success-plan">Pro</strong> plan is now active.</p>
+                <p style="color:var(--text-tertiary);font-size:0.85rem;margin-bottom:24px;">A receipt has been sent to your email. You can now book your sessions.</p>
+                <a href="booking.html" class="btn btn-primary">Book Your First Session →</a>
+            </div>
+        </div>
+    </div>
+
+    <a href="agent.html" class="floating-agent-btn" title="Chat with AI Agent"><span class="pulse-ring"></span>🤖</a>
+
+    <script>
+    (function(){const c=document.getElementById('bg-canvas'),r=new THREE.WebGLRenderer({canvas:c,antialias:true}),s=new THREE.Scene(),cam=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,.1,200);r.setSize(innerWidth,innerHeight);r.setPixelRatio(Math.min(devicePixelRatio,2));r.setClearColor(0x050510);s.fog=new THREE.FogExp2(0x050510,.03);cam.position.set(0,0,28);s.add(new THREE.AmbientLight(0x111133,.5));const l1=new THREE.PointLight(0x00e5ff,1.2,70);l1.position.set(8,10,12);s.add(l1);s.add(Object.assign(new THREE.PointLight(0xa855f7,1,70),{position:new THREE.Vector3(-10,-6,8)}));const fs=[],rr=(a,b)=>Math.random()*(b-a)+a;function af(m){m.userData.fp={os:rr(.1,.5),ax:rr(.3,2),ay:rr(.3,1.8),az:rr(.1,.8),rx:rr(.002,.012),ry:rr(.002,.012),rz:rr(.001,.008),po:rr(0,6.28)};m.userData.bp=m.position.clone();fs.push(m);s.add(m);}const mts=[new THREE.MeshPhysicalMaterial({color:0x00e5ff,metalness:.1,roughness:.05,transmission:.85,thickness:1.5,transparent:true,opacity:.5}),new THREE.MeshStandardMaterial({color:0xa855f7,wireframe:true,emissive:0xa855f7,emissiveIntensity:.15,transparent:true,opacity:.45})];for(let i=0;i<8;i++){const m=new THREE.Mesh(new THREE.IcosahedronGeometry(rr(.5,1.1),0),mts[i%2]);m.position.set(rr(-20,20),rr(-20,20),rr(-12,8));const sc=rr(.5,1.1);m.scale.set(sc,sc,sc);af(m);}const pc=250,po=new Float32Array(pc*3),co=new Float32Array(pc*3);for(let i=0;i<pc;i++){po[i*3]=rr(-35,35);po[i*3+1]=rr(-35,35);po[i*3+2]=rr(-25,12);const cl=Math.random()>.5?new THREE.Color(0x00e5ff):new THREE.Color(0xa855f7);co[i*3]=cl.r;co[i*3+1]=cl.g;co[i*3+2]=cl.b;}const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(po,3));pg.setAttribute('color',new THREE.BufferAttribute(co,3));s.add(new THREE.Points(pg,new THREE.PointsMaterial({size:.07,vertexColors:true,transparent:true,opacity:.5,sizeAttenuation:true})));const ms={x:0,y:0,tx:0,ty:0};document.addEventListener('mousemove',e=>{ms.tx=(e.clientX/innerWidth-.5)*2;ms.ty=(e.clientY/innerHeight-.5)*2;});const ck=new THREE.Clock();function an(){requestAnimationFrame(an);const t=ck.getElapsedTime();ms.x+=(ms.tx-ms.x)*.04;ms.y+=(ms.ty-ms.y)*.04;cam.position.x=ms.x*3;cam.position.y=-ms.y*2;cam.lookAt(0,0,0);for(const o of fs){const p=o.userData.fp,b=o.userData.bp,e=t*p.os+p.po;o.position.x=b.x+Math.sin(e)*p.ax;o.position.y=b.y+Math.cos(e*.7+1.3)*p.ay;o.position.z=b.z+Math.sin(e*.5+2.7)*p.az;o.rotation.x+=p.rx;o.rotation.y+=p.ry;o.rotation.z+=p.rz;}l1.position.x=Math.sin(t*.3)*12;r.render(s,cam);}an();window.addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();r.setSize(innerWidth,innerHeight);});})();
+    </script>
+    <script>
+    (function() {
+        document.getElementById('nav-toggle').addEventListener('click', () => document.getElementById('nav-links').classList.toggle('open'));
+        const ro = new IntersectionObserver(e => e.forEach(x => { if (x.isIntersecting) x.target.classList.add('visible'); }), { threshold: 0.12 });
+        document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+
+        // FAQ Accordion
+        document.querySelectorAll('.faq-question').forEach(q => {
+            q.addEventListener('click', () => {
+                const item = q.parentElement;
+                const isOpen = item.classList.contains('open');
+                document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+                if (!isOpen) item.classList.add('open');
+            });
+        });
+
+        // Payment Modal
+        const modal = document.getElementById('payment-modal');
+        const modalClose = document.getElementById('modal-close');
+        const formView = document.getElementById('payment-form-view');
+        const successView = document.getElementById('payment-success');
+
+        document.querySelectorAll('.buy-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const plan = btn.dataset.plan;
+                const price = btn.dataset.price;
+                document.getElementById('modal-plan-name').textContent = plan;
+                document.getElementById('modal-plan-price').textContent = `₹${price}`;
+                formView.style.display = 'block';
+                successView.classList.remove('show');
+                modal.classList.add('show');
+            });
+        });
+
+        modalClose.addEventListener('click', () => modal.classList.remove('show'));
+        modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('show'); });
+
+        // Payment method tabs
+        document.querySelectorAll('.pay-method-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.pay-method-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                document.getElementById('upi-form').style.display = btn.dataset.method === 'upi' ? 'block' : 'none';
+                document.getElementById('card-form').style.display = btn.dataset.method === 'card' ? 'block' : 'none';
+                document.getElementById('bank-form').style.display = btn.dataset.method === 'bank' ? 'block' : 'none';
+            });
+        });
+
+        // Submit payment
+        document.getElementById('pay-submit').addEventListener('click', () => {
+            const plan = document.getElementById('modal-plan-name').textContent;
+            document.getElementById('success-plan').textContent = plan;
+            formView.style.display = 'none';
+            successView.classList.add('show');
+        });
+    })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="About Siddh Kheradia — B.Tech CSE student, AI/ML engineer, competitive programmer, and full-stack developer.">
+    <title>About | Siddh Kheradia</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.4fr;
+            gap: 48px;
+            align-items: start;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .profile-card {
+            position: sticky;
+            top: 100px;
+            text-align: center;
+            padding: 40px 32px;
+        }
+
+        .avatar-ring {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            margin: 0 auto 24px;
+            padding: 4px;
+            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple), var(--neon-pink));
+            animation: avatarGlow 4s ease-in-out infinite;
+        }
+
+        @keyframes avatarGlow {
+            0%, 100% { box-shadow: 0 0 20px var(--neon-cyan-dim); }
+            50% { box-shadow: 0 0 40px var(--neon-purple-dim); }
+        }
+
+        .avatar-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #0a0a2e, #1a1a3e);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        .profile-card h2 {
+            font-size: 1.4rem;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .profile-card .role {
+            color: var(--neon-cyan);
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        .profile-socials {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .social-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-sm);
+            background: var(--glass-highlight);
+            border: 1px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            transition: var(--transition-smooth);
+        }
+
+        .social-btn:hover {
+            border-color: var(--neon-cyan);
+            background: var(--neon-cyan-dim);
+            transform: translateY(-2px);
+        }
+
+        .profile-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+        }
+
+        /* Bio Content */
+        .bio-section { margin-bottom: 48px; }
+
+        .bio-section h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .bio-section h3 .icon {
+            width: 32px;
+            height: 32px;
+            border-radius: var(--radius-xs);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+
+        .bio-section p {
+            color: var(--text-secondary);
+            font-size: 0.92rem;
+            line-height: 1.8;
+            margin-bottom: 12px;
+        }
+
+        /* Quote Card */
+        .quote-card {
+            padding: 28px 32px;
+            border-left: 3px solid var(--neon-cyan);
+            margin: 24px 0;
+        }
+
+        .quote-card blockquote {
+            font-style: italic;
+            color: var(--text-secondary);
+            font-size: 1rem;
+            line-height: 1.7;
+            margin-bottom: 8px;
+        }
+
+        .quote-card cite {
+            color: var(--neon-cyan);
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            font-style: normal;
+        }
+
+        /* Tech Stack Grid */
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .tech-item {
+            background: var(--glass-highlight);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-sm);
+            padding: 16px 8px;
+            text-align: center;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            transition: var(--transition-smooth);
+        }
+
+        .tech-item .tech-emoji {
+            font-size: 1.6rem;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .tech-item:hover {
+            border-color: var(--neon-cyan);
+            color: var(--text-primary);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+        }
+
+        /* Interests */
+        .interests-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .interest-item {
+            padding: 20px;
+            border-radius: var(--radius-md);
+            background: var(--glass-highlight);
+            border: 1px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: var(--transition-smooth);
+        }
+
+        .interest-item:hover {
+            border-color: var(--neon-purple);
+            transform: translateX(4px);
+        }
+
+        .interest-item .emoji {
+            font-size: 1.5rem;
+        }
+
+        .interest-item span {
+            font-size: 0.88rem;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+            .profile-card {
+                position: static;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="bg-canvas"></canvas>
+
+    <div class="content-wrapper">
+        <nav class="navbar" id="navbar">
+            <a href="index.html" class="navbar-brand">sid<span>.dev</span></a>
+            <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">☰</button>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html" class="active">About</a></li>
+                <li><a href="skills.html">Skills</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="experience.html">Experience</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="booking.html">Book</a></li>
+                <li><a href="pricing.html">Pricing</a></li>
+                <li><a href="agent.html">Agent</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+
+        <div class="page-hero">
+            <div>
+                <p class="section-label" style="animation: fadeInDown 0.6s ease-out;">Who I Am</p>
+                <h1 style="animation: fadeInUp 0.7s ease-out 0.1s both;">About <span class="gradient-text">Siddh</span></h1>
+                <p style="animation: fadeInUp 0.7s ease-out 0.2s both;">Developer. Problem Solver. AI Enthusiast. Building the future one algorithm at a time.</p>
+            </div>
+        </div>
+
+        <section class="section" style="padding-top: 0;">
+            <div class="about-grid">
+                <!-- Profile Card -->
+                <div class="glass-card profile-card reveal">
+                    <div class="avatar-ring">
+                        <div class="avatar-inner">👨‍💻</div>
+                    </div>
+                    <h2>Siddh Kheradia</h2>
+                    <p class="role">B.Tech CSE · AI/ML Specialist</p>
+                    <div class="profile-socials">
+                        <a href="https://github.com/Algosiddh" class="social-btn" target="_blank" title="GitHub">💻</a>
+                        <a href="https://linkedin.com/" class="social-btn" target="_blank" title="LinkedIn">🔗</a>
+                        <a href="https://twitter.com/" class="social-btn" target="_blank" title="Twitter">🐦</a>
+                        <a href="mailto:hello@siddh.dev" class="social-btn" title="Email">✉️</a>
+                    </div>
+                    <div class="profile-tags">
+                        <span class="skill-tag">AI/ML</span>
+                        <span class="skill-tag">C++</span>
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">Full-Stack</span>
+                        <span class="skill-tag">DSA</span>
+                    </div>
+                    <div style="margin-top:24px;">
+                        <a href="booking.html" class="btn btn-primary btn-block btn-sm">Book a Meeting →</a>
+                    </div>
+                </div>
+
+                <!-- Bio Content -->
+                <div>
+                    <div class="bio-section reveal">
+                        <h3><span class="icon" style="background:var(--neon-cyan-dim);">🚀</span> My Story</h3>
+                        <p>I'm a B.Tech Computer Science & Engineering student with a deep specialization in Artificial Intelligence and Machine Learning. My journey began with a fascination for how algorithms can solve complex real-world problems — from optimizing logistics to understanding human language.</p>
+                        <p>Today, I combine rigorous algorithmic thinking with modern AI techniques to build software that isn't just functional, but elegant. Whether it's crafting a neural network architecture or optimizing a competitive programming solution, I approach every challenge with the same intensity and curiosity.</p>
+                    </div>
+
+                    <div class="glass-card quote-card reveal">
+                        <blockquote>"The best code is not just efficient — it's beautiful. Elegance in algorithms is elegance in thought."</blockquote>
+                        <cite>— My Development Philosophy</cite>
+                    </div>
+
+                    <div class="bio-section reveal">
+                        <h3><span class="icon" style="background:var(--neon-purple-dim);">🎯</span> What Drives Me</h3>
+                        <p>I believe in the intersection of theoretical depth and practical impact. My competitive programming practice (500+ problems on Codeforces & LeetCode) sharpens my algorithmic intuition, while my ML research pushes the boundaries of what intelligent systems can do.</p>
+                        <p>I'm passionate about open-source contributions, knowledge sharing, and mentoring fellow developers. Building a community of problem solvers is just as important as solving the problems ourselves.</p>
+                    </div>
+
+                    <div class="bio-section reveal">
+                        <h3><span class="icon" style="background:var(--neon-pink-dim);">🛠️</span> Tech Stack</h3>
+                        <div class="tech-grid">
+                            <div class="tech-item"><span class="tech-emoji">🐍</span>Python</div>
+                            <div class="tech-item"><span class="tech-emoji">⚡</span>C++</div>
+                            <div class="tech-item"><span class="tech-emoji">🌐</span>JavaScript</div>
+                            <div class="tech-item"><span class="tech-emoji">⚛️</span>React</div>
+                            <div class="tech-item"><span class="tech-emoji">🔥</span>PyTorch</div>
+                            <div class="tech-item"><span class="tech-emoji">🧠</span>TensorFlow</div>
+                            <div class="tech-item"><span class="tech-emoji">🟢</span>Node.js</div>
+                            <div class="tech-item"><span class="tech-emoji">🐘</span>PostgreSQL</div>
+                            <div class="tech-item"><span class="tech-emoji">🐙</span>Git</div>
+                            <div class="tech-item"><span class="tech-emoji">🐳</span>Docker</div>
+                            <div class="tech-item"><span class="tech-emoji">☁️</span>AWS</div>
+                            <div class="tech-item"><span class="tech-emoji">📊</span>scikit-learn</div>
+                        </div>
+                    </div>
+
+                    <div class="bio-section reveal">
+                        <h3><span class="icon" style="background:rgba(16,185,129,0.15);">💡</span> Beyond Code</h3>
+                        <div class="interests-grid">
+                            <div class="interest-item"><span class="emoji">📚</span><span>Research Papers</span></div>
+                            <div class="interest-item"><span class="emoji">🏆</span><span>Hackathons</span></div>
+                            <div class="interest-item"><span class="emoji">🎵</span><span>Lo-Fi Coding</span></div>
+                            <div class="interest-item"><span class="emoji">♟️</span><span>Chess Strategy</span></div>
+                            <div class="interest-item"><span class="emoji">🌌</span><span>Astrophysics</span></div>
+                            <div class="interest-item"><span class="emoji">🎮</span><span>Game Dev</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Stats -->
+                    <div class="stats-grid reveal" style="margin-top:32px;">
+                        <div class="glass-card stat-card">
+                            <div class="stat-number gradient-text">3+</div>
+                            <div class="stat-label">Years Coding</div>
+                        </div>
+                        <div class="glass-card stat-card">
+                            <div class="stat-number gradient-text">15+</div>
+                            <div class="stat-label">Projects</div>
+                        </div>
+                        <div class="glass-card stat-card">
+                            <div class="stat-number gradient-text">500+</div>
+                            <div class="stat-label">Problems Solved</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="projects.html">Projects</a>
+                <a href="services.html">Services</a>
+                <a href="booking.html">Book</a>
+                <a href="pricing.html">Pricing</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <p>Designed & Built by <span>Siddh Kheradia</span> · © 2026</p>
+        </footer>
+    </div>
+
+    <a href="agent.html" class="floating-agent-btn" title="Chat with AI Agent"><span class="pulse-ring"></span>🤖</a>
+
+    <script>
+    (function(){const c=document.getElementById('bg-canvas'),r=new THREE.WebGLRenderer({canvas:c,antialias:true}),s=new THREE.Scene(),cam=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,.1,200);r.setSize(innerWidth,innerHeight);r.setPixelRatio(Math.min(devicePixelRatio,2));r.setClearColor(0x050510);s.fog=new THREE.FogExp2(0x050510,.03);cam.position.set(0,0,28);s.add(new THREE.AmbientLight(0x111133,.5));const l1=new THREE.PointLight(0x00e5ff,1.2,70);l1.position.set(8,10,12);s.add(l1);const l2=new THREE.PointLight(0xa855f7,1,70);l2.position.set(-10,-6,8);s.add(l2);const fs=[],rr=(a,b)=>Math.random()*(b-a)+a;function af(m){m.userData.fp={os:rr(.1,.5),ax:rr(.3,2),ay:rr(.3,1.8),az:rr(.1,.8),rx:rr(.002,.012),ry:rr(.002,.012),rz:rr(.001,.008),po:rr(0,6.28)};m.userData.bp=m.position.clone();fs.push(m);s.add(m);}
+    const mats=[new THREE.MeshPhysicalMaterial({color:0x00e5ff,metalness:.1,roughness:.05,transmission:.85,thickness:1.5,transparent:true,opacity:.5}),new THREE.MeshStandardMaterial({color:0x00e5ff,wireframe:true,emissive:0x00e5ff,emissiveIntensity:.15,transparent:true,opacity:.45}),new THREE.MeshStandardMaterial({color:0xa855f7,wireframe:true,emissive:0xa855f7,emissiveIntensity:.15,transparent:true,opacity:.45})];
+    for(let i=0;i<15;i++){const g=[new THREE.IcosahedronGeometry(rr(.5,1.2),0),new THREE.OctahedronGeometry(rr(.5,1.1),0),new THREE.TetrahedronGeometry(rr(.4,1),0)][Math.floor(Math.random()*3)];const m=new THREE.Mesh(g,mats[Math.floor(Math.random()*3)]);m.position.set(rr(-20,20),rr(-20,20),rr(-12,8));const sc=rr(.5,1.3);m.scale.set(sc,sc,sc);af(m);}
+    const pc=400,po=new Float32Array(pc*3),co=new Float32Array(pc*3);for(let i=0;i<pc;i++){po[i*3]=rr(-35,35);po[i*3+1]=rr(-35,35);po[i*3+2]=rr(-25,12);const c=Math.random()>.5?new THREE.Color(0x00e5ff):new THREE.Color(0xa855f7);co[i*3]=c.r;co[i*3+1]=c.g;co[i*3+2]=c.b;}const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(po,3));pg.setAttribute('color',new THREE.BufferAttribute(co,3));const pf=new THREE.Points(pg,new THREE.PointsMaterial({size:.07,vertexColors:true,transparent:true,opacity:.5,sizeAttenuation:true}));s.add(pf);
+    const ms={x:0,y:0,tx:0,ty:0};document.addEventListener('mousemove',e=>{ms.tx=(e.clientX/innerWidth-.5)*2;ms.ty=(e.clientY/innerHeight-.5)*2;});const ck=new THREE.Clock();
+    function an(){requestAnimationFrame(an);const t=ck.getElapsedTime();ms.x+=(ms.tx-ms.x)*.04;ms.y+=(ms.ty-ms.y)*.04;cam.position.x=ms.x*3;cam.position.y=-ms.y*2;cam.lookAt(0,0,0);for(const o of fs){const p=o.userData.fp,b=o.userData.bp,e=t*p.os+p.po;o.position.x=b.x+Math.sin(e)*p.ax;o.position.y=b.y+Math.cos(e*.7+1.3)*p.ay;o.position.z=b.z+Math.sin(e*.5+2.7)*p.az;o.rotation.x+=p.rx;o.rotation.y+=p.ry;o.rotation.z+=p.rz;}pf.rotation.y=t*.012;l1.position.x=Math.sin(t*.3)*12;l1.position.y=Math.cos(t*.25)*10;r.render(s,cam);}an();
+    window.addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();r.setSize(innerWidth,innerHeight);});})();
+    document.getElementById('nav-toggle').addEventListener('click',()=>document.getElementById('nav-links').classList.toggle('open'));
+    const ro=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible')}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
+    </script>
+</body>
+</html>

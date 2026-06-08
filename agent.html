@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI Agent — Chat with Siddh's intelligent assistant to learn about his skills, projects, and booking availability.">
+    <title>AI Agent | Siddh Kheradia</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .agent-layout {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            height: calc(100vh - 60px);
+            padding-top: 70px;
+        }
+
+        /* Agent Header */
+        .agent-header {
+            padding: 20px 24px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            border-bottom: 1px solid var(--glass-border);
+            flex-shrink: 0;
+        }
+
+        .agent-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .agent-avatar .online-dot {
+            position: absolute;
+            bottom: 2px;
+            right: 2px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--neon-green);
+            border: 2px solid var(--bg-deep);
+        }
+
+        .agent-info h3 {
+            font-size: 1rem;
+            font-weight: 700;
+        }
+
+        .agent-info p {
+            font-size: 0.78rem;
+            color: var(--neon-green);
+            font-weight: 500;
+        }
+
+        /* Chat Messages Area */
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .message {
+            display: flex;
+            gap: 12px;
+            max-width: 85%;
+            animation: fadeInUp 0.3s ease-out;
+        }
+
+        .message.bot {
+            align-self: flex-start;
+        }
+
+        .message.user {
+            align-self: flex-end;
+            flex-direction: row-reverse;
+        }
+
+        .message-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        .message.bot .message-avatar {
+            background: linear-gradient(135deg, var(--neon-cyan-dim), var(--neon-purple-dim));
+            border: 1px solid rgba(0,229,255,0.2);
+        }
+
+        .message.user .message-avatar {
+            background: var(--glass-highlight);
+            border: 1px solid var(--glass-border);
+        }
+
+        .message-bubble {
+            padding: 14px 18px;
+            border-radius: var(--radius-md);
+            font-size: 0.9rem;
+            line-height: 1.65;
+        }
+
+        .message.bot .message-bubble {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            color: var(--text-primary);
+            border-top-left-radius: 4px;
+        }
+
+        .message.user .message-bubble {
+            background: linear-gradient(135deg, rgba(0,229,255,0.15), rgba(168,85,247,0.15));
+            border: 1px solid rgba(0,229,255,0.2);
+            color: var(--text-primary);
+            border-top-right-radius: 4px;
+        }
+
+        .message-time {
+            font-size: 0.68rem;
+            color: var(--text-tertiary);
+            margin-top: 6px;
+            font-family: var(--font-mono);
+        }
+
+        .message.user .message-time {
+            text-align: right;
+        }
+
+        /* Typing Indicator */
+        .typing-indicator {
+            display: none;
+            align-self: flex-start;
+            padding: 14px 18px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-md);
+            border-top-left-radius: 4px;
+            margin-left: 44px;
+        }
+
+        .typing-indicator.show { display: flex; }
+
+        .typing-dots {
+            display: flex;
+            gap: 4px;
+            align-items: center;
+        }
+
+        .typing-dots span {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--neon-cyan);
+            animation: typingBounce 1.4s infinite;
+        }
+
+        .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes typingBounce {
+            0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+            30% { transform: translateY(-6px); opacity: 1; }
+        }
+
+        /* Suggestion Chips */
+        .suggestion-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 12px 24px;
+            border-top: 1px solid var(--glass-border);
+            flex-shrink: 0;
+        }
+
+        .chip {
+            padding: 8px 16px;
+            border-radius: 999px;
+            border: 1px solid var(--glass-border);
+            background: var(--glass-highlight);
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            white-space: nowrap;
+        }
+
+        .chip:hover {
+            border-color: var(--neon-cyan);
+            background: var(--neon-cyan-dim);
+            color: var(--neon-cyan);
+        }
+
+        /* Input Area */
+        .chat-input-area {
+            padding: 16px 24px;
+            display: flex;
+            gap: 12px;
+            border-top: 1px solid var(--glass-border);
+            flex-shrink: 0;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 14px 20px;
+            border-radius: 999px;
+            border: 1px solid var(--glass-border);
+            background: rgba(255,255,255,0.03);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            outline: none;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .chat-input:focus {
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 0 3px var(--neon-cyan-dim);
+        }
+
+        .chat-input::placeholder {
+            color: var(--text-tertiary);
+        }
+
+        .send-btn {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--neon-cyan), #00b8d4);
+            border: none;
+            color: var(--bg-deep);
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition-smooth);
+            flex-shrink: 0;
+        }
+
+        .send-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 20px rgba(0,229,255,0.35);
+        }
+
+        /* Message link style */
+        .message-bubble a {
+            color: var(--neon-cyan);
+            text-decoration: underline;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .agent-layout { padding-top: 60px; }
+            .message { max-width: 92%; }
+            .suggestion-chips { overflow-x: auto; flex-wrap: nowrap; padding-bottom: 8px; }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="bg-canvas"></canvas>
+    <div class="content-wrapper">
+        <nav class="navbar"><a href="index.html" class="navbar-brand">sid<span>.dev</span></a><button class="nav-toggle" id="nav-toggle">☰</button><ul class="nav-links" id="nav-links"><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="skills.html">Skills</a></li><li><a href="projects.html">Projects</a></li><li><a href="experience.html">Experience</a></li><li><a href="services.html">Services</a></li><li><a href="booking.html">Book</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="agent.html" class="active">Agent</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
+
+        <div class="agent-layout">
+            <div class="agent-header glass-card" style="border-radius:0;padding:16px 24px;">
+                <div class="agent-avatar">🤖<span class="online-dot"></span></div>
+                <div class="agent-info">
+                    <h3>Siddh AI Assistant</h3>
+                    <p>● Online — Ask me anything</p>
+                </div>
+            </div>
+
+            <div class="chat-messages" id="chat-messages">
+                <!-- Messages appear here -->
+            </div>
+
+            <div class="typing-indicator" id="typing-indicator">
+                <div class="typing-dots"><span></span><span></span><span></span></div>
+            </div>
+
+            <div class="suggestion-chips" id="suggestion-chips">
+                <button class="chip" data-msg="What are your skills?">💡 Skills</button>
+                <button class="chip" data-msg="Tell me about your projects">📁 Projects</button>
+                <button class="chip" data-msg="How can I book a meeting?">📅 Booking</button>
+                <button class="chip" data-msg="What are the pricing plans?">💰 Pricing</button>
+                <button class="chip" data-msg="Tell me about yourself">👤 About Siddh</button>
+                <button class="chip" data-msg="What services do you offer?">🛠️ Services</button>
+                <button class="chip" data-msg="How can I contact you?">✉️ Contact</button>
+            </div>
+
+            <div class="chat-input-area">
+                <input type="text" class="chat-input" id="chat-input" placeholder="Type your message..." autocomplete="off">
+                <button class="send-btn" id="send-btn" title="Send">➤</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    (function(){const c=document.getElementById('bg-canvas'),r=new THREE.WebGLRenderer({canvas:c,antialias:true}),s=new THREE.Scene(),cam=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,.1,200);r.setSize(innerWidth,innerHeight);r.setPixelRatio(Math.min(devicePixelRatio,2));r.setClearColor(0x050510);s.fog=new THREE.FogExp2(0x050510,.035);cam.position.set(0,0,25);s.add(new THREE.AmbientLight(0x111133,.4));const l1=new THREE.PointLight(0x00e5ff,1,60);l1.position.set(8,8,10);s.add(l1);s.add(Object.assign(new THREE.PointLight(0xa855f7,.8,60),{position:new THREE.Vector3(-8,-5,8)}));const fs=[],rr=(a,b)=>Math.random()*(b-a)+a;function af(m){m.userData.fp={os:rr(.1,.4),ax:rr(.3,1.5),ay:rr(.3,1.5),az:rr(.1,.6),rx:rr(.002,.01),ry:rr(.002,.01),rz:rr(.001,.006),po:rr(0,6.28)};m.userData.bp=m.position.clone();fs.push(m);s.add(m);}for(let i=0;i<6;i++){const m=new THREE.Mesh(new THREE.IcosahedronGeometry(rr(.4,1),0),new THREE.MeshStandardMaterial({color:i%2?0xa855f7:0x00e5ff,wireframe:true,emissive:i%2?0xa855f7:0x00e5ff,emissiveIntensity:.12,transparent:true,opacity:.4}));m.position.set(rr(-18,18),rr(-18,18),rr(-10,6));const sc=rr(.5,1);m.scale.set(sc,sc,sc);af(m);}const pc=200,po=new Float32Array(pc*3),co=new Float32Array(pc*3);for(let i=0;i<pc;i++){po[i*3]=rr(-30,30);po[i*3+1]=rr(-30,30);po[i*3+2]=rr(-20,10);const cl=Math.random()>.5?new THREE.Color(0x00e5ff):new THREE.Color(0xa855f7);co[i*3]=cl.r;co[i*3+1]=cl.g;co[i*3+2]=cl.b;}const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(po,3));pg.setAttribute('color',new THREE.BufferAttribute(co,3));s.add(new THREE.Points(pg,new THREE.PointsMaterial({size:.06,vertexColors:true,transparent:true,opacity:.4,sizeAttenuation:true})));const ms={x:0,y:0,tx:0,ty:0};document.addEventListener('mousemove',e=>{ms.tx=(e.clientX/innerWidth-.5)*2;ms.ty=(e.clientY/innerHeight-.5)*2;});const ck=new THREE.Clock();function an(){requestAnimationFrame(an);const t=ck.getElapsedTime();ms.x+=(ms.tx-ms.x)*.03;ms.y+=(ms.ty-ms.y)*.03;cam.position.x=ms.x*2;cam.position.y=-ms.y*1.5;cam.lookAt(0,0,0);for(const o of fs){const p=o.userData.fp,b=o.userData.bp,e=t*p.os+p.po;o.position.x=b.x+Math.sin(e)*p.ax;o.position.y=b.y+Math.cos(e*.7+1.3)*p.ay;o.position.z=b.z+Math.sin(e*.5+2.7)*p.az;o.rotation.x+=p.rx;o.rotation.y+=p.ry;o.rotation.z+=p.rz;}l1.position.x=Math.sin(t*.3)*10;r.render(s,cam);}an();window.addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();r.setSize(innerWidth,innerHeight);});})();
+    </script>
+
+    <script>
+    (function() {
+        document.getElementById('nav-toggle').addEventListener('click', () => document.getElementById('nav-links').classList.toggle('open'));
+
+        const chatMessages = document.getElementById('chat-messages');
+        const chatInput = document.getElementById('chat-input');
+        const sendBtn = document.getElementById('send-btn');
+        const typingIndicator = document.getElementById('typing-indicator');
+
+        function getTime() {
+            const d = new Date();
+            return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        }
+
+        function addMessage(text, type) {
+            const msg = document.createElement('div');
+            msg.className = `message ${type}`;
+            msg.innerHTML = `
+                <div class="message-avatar">${type === 'bot' ? '🤖' : '👤'}</div>
+                <div>
+                    <div class="message-bubble">${text}</div>
+                    <div class="message-time">${getTime()}</div>
+                </div>
+            `;
+            chatMessages.appendChild(msg);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function showTyping() {
+            typingIndicator.classList.add('show');
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function hideTyping() {
+            typingIndicator.classList.remove('show');
+        }
+
+        // Smart Responses
+        const responses = {
+            'skills': "Siddh excels in:<br>• <strong>AI/ML</strong> — PyTorch, TensorFlow, scikit-learn, NLP<br>• <strong>C++ & DSA</strong> — 500+ problems on Codeforces & LeetCode<br>• <strong>Web Development</strong> — React, Node.js, Next.js<br>• <strong>DevOps</strong> — Docker, AWS, Git<br><br>Want more details? Check the <a href='skills.html'>Skills page</a>!",
+            
+            'projects': "Here are some highlights:<br>• 🔮 <strong>Neural Style Transfer</strong> — PyTorch CNN app<br>• 📊 <strong>KNN Classifier Visualizer</strong> — Interactive ML tool<br>• 🌐 <strong>Real-Time Chat Platform</strong> — Full-stack WebSocket app<br>• 🏎️ <strong>CP Toolkit Library</strong> — C++ competitive programming templates<br><br>See all projects at <a href='projects.html'>Projects page</a>!",
+            
+            'booking': "Booking a meeting is easy! 📅<br><br>1. Go to the <a href='booking.html'>Booking page</a><br>2. Select a date on the calendar<br>3. Choose a time slot<br>4. Pick your meeting type (15/30/60 min)<br>5. Fill in your details and confirm!<br><br>You'll get a calendar invite by email. 🎉",
+            
+            'pricing': "We have 4 flexible plans:<br><br>🌱 <strong>Starter — ₹2,500</strong> (1 session + profile review)<br>🚀 <strong>Pro — ₹5,000</strong> ⭐ Most Popular (2 sessions + code review)<br>💎 <strong>Premium — ₹8,000</strong> (5 sessions + roadmap)<br>👑 <strong>Elite — ₹10,000</strong> (Unlimited + custom project)<br><br>View all details at <a href='pricing.html'>Pricing page</a>!",
+            
+            'about': "I'm <strong>Siddh Kheradia</strong> — a B.Tech CSE student specializing in AI/ML. I'm passionate about:<br><br>• Algorithmic problem solving (500+ problems)<br>• Building ML models for real-world applications<br>• Full-stack web development<br>• Open-source contributions<br>• Mentoring aspiring developers<br><br>Read more at <a href='about.html'>About page</a>!",
+            
+            'services': "I offer 4 core services:<br><br>🧠 <strong>AI/ML Consulting</strong> — Custom models, data pipelines<br>🌐 <strong>Web Development</strong> — Full-stack apps, REST APIs<br>⚡ <strong>Algorithm Design</strong> — Optimization, interview prep<br>🎯 <strong>Code Mentoring</strong> — 1-on-1 coaching, career guidance<br><br>Explore at <a href='services.html'>Services page</a>!",
+            
+            'contact': "You can reach Siddh through:<br><br>✉️ <strong>Email:</strong> hello@siddh.dev<br>💻 <strong>GitHub:</strong> github.com/Algosiddh<br>🔗 <strong>LinkedIn:</strong> linkedin.com/in/siddh<br><br>Or use the <a href='contact.html'>Contact page</a> to send a message directly!",
+            
+            'hello': "Hey there! 👋 I'm Siddh AI — Siddh's virtual assistant. I can help you with:<br><br>• Learning about Siddh's skills & projects<br>• Booking a meeting<br>• Understanding pricing plans<br>• Getting contact information<br><br>What would you like to know? 😊",
+            
+            'default': "Thanks for your message! While I understand many topics, I'm best at answering questions about:<br><br>💡 Siddh's <strong>skills & technologies</strong><br>📁 His <strong>projects & experience</strong><br>📅 <strong>Booking</strong> a meeting<br>💰 <strong>Pricing</strong> plans<br>🛠️ <strong>Services</strong> offered<br><br>Try clicking one of the suggestion chips below! 👇"
+        };
+
+        function getResponse(input) {
+            const lower = input.toLowerCase();
+            if (lower.match(/skill|tech|what.*know|what.*do|can.*do|language|stack/)) return responses.skills;
+            if (lower.match(/project|work|portfolio|built|made|create/)) return responses.projects;
+            if (lower.match(/book|meet|schedule|call|appointment|session/)) return responses.booking;
+            if (lower.match(/price|pricing|cost|plan|pay|how much|rate|fee|₹/)) return responses.pricing;
+            if (lower.match(/about|who|tell.*you|yourself|background|story|bio/)) return responses.about;
+            if (lower.match(/service|offer|consult|mentor|help/)) return responses.services;
+            if (lower.match(/contact|email|reach|phone|social|connect/)) return responses.contact;
+            if (lower.match(/hi|hello|hey|sup|yo|greet|start/)) return responses.hello;
+            return responses.default;
+        }
+
+        function sendMessage(text) {
+            if (!text.trim()) return;
+            addMessage(text, 'user');
+            chatInput.value = '';
+
+            showTyping();
+            const delay = 800 + Math.random() * 1200;
+            setTimeout(() => {
+                hideTyping();
+                addMessage(getResponse(text), 'bot');
+            }, delay);
+        }
+
+        sendBtn.addEventListener('click', () => sendMessage(chatInput.value));
+        chatInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') sendMessage(chatInput.value); });
+
+        // Suggestion chips
+        document.querySelectorAll('.chip').forEach(chip => {
+            chip.addEventListener('click', () => sendMessage(chip.dataset.msg));
+        });
+
+        // Initial greeting
+        setTimeout(() => {
+            addMessage("Hey! 👋 I'm <strong>Siddh AI</strong>, Siddh's virtual assistant. I can tell you about his skills, projects, services, pricing, and help you book a meeting.<br><br>What would you like to know? Try the suggestion chips below! 💡", 'bot');
+        }, 600);
+    })();
+    </script>
+</body>
+</html>
